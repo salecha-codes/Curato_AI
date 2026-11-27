@@ -18,7 +18,7 @@ def create_app(root=None):
     app.config['STORE']=store
     lock = RLock()
 
-    API_PREFIXES = ('/api/', '/overview', '/users', '/matrix', '/profile', '/catalog', '/recommendations', '/ratings', '/dataset', '/activity', '/data/')
+    API_PREFIXES = ('/api/', '/overview', '/users', '/matrix', '/profile', '/catalog', '/recommendations', '/ratings', '/dataset', '/activity', '/evaluation', '/data/')
 
     def is_api():
         return any(request.path.startswith(p) for p in API_PREFIXES)
@@ -121,7 +121,8 @@ def create_app(root=None):
         return jsonify(products=records[:1000],total=len(records),limit=1000)
 
     def recommendation_data():
-        uid=request.args.get('user_id','U001');method=request.args.get('method','activity')
+        default_uid=store.customers[0] if store.customers else 'NEW'
+        uid=request.args.get('user_id',default_uid);method=request.args.get('method','activity')
         n=integer('top_n',8,1,30);minimum=integer('min_ratings',0,0,10000)
         signals=store.signals(uid)
         rows,neighbors,fallback=store.engine.recommend(uid,method,len(store.engine.items),minimum,signals)
@@ -146,6 +147,18 @@ def create_app(root=None):
     @app.get('/api/recommendations')
     @app.get('/recommendations')
     def recommendations():return jsonify(recommendation_data())
+
+    @app.get('/api/evaluation')
+    @app.get('/evaluation')
+    def evaluation():
+        import json
+        from .models.evaluation import evaluate_models
+        k=integer('k',10,1,30)
+        result=evaluate_models(store.ratings, store.catalog, k=k)
+        uci_path=root/'data'/'uci_evaluation.json'
+        if uci_path.exists():
+            result['uci_time_split']=json.loads(uci_path.read_text(encoding='utf-8'))
+        return jsonify(result)
 
     @app.get('/api/recommendations/export')
     @app.get('/recommendations/export')

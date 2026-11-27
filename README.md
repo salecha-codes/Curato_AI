@@ -2,7 +2,7 @@
 
 Flask serves the website and API. Three Python recommendation methods are available:
 
-- **Popularity ranking:** community ratings stabilized by a review-count prior.
+- **Popularity ranking:** community ratings stabilized by a review-count prior (cached bestseller list).
 - **User-based collaborative filtering:** similar customers' ratings predict preference.
 - **Cart & wishlist matching:** content-based recommendations from products a customer saves. This replaces SVD.
 
@@ -35,7 +35,13 @@ All models exclude already-rated, cart, and wishlist products. The shopping mode
 
 ## Sample and persistence
 
-The bundled synthetic teaching dataset has **20 customers (U001–U020), 60 products, and 390 ratings**. Every customer has a different history length, ranging from 10 to 29 ratings. For example, U001 has 10, U002 has 15, U003 has 20, U004 has 13, and U005 has 14.
+The bundled dataset is curated from the [UCI Online Retail Dataset](https://archive.ics.uci.edu/dataset/352/online+retail) (~541,909 raw transactions, 397,884 clean purchase rows), bundling **40 active customers, 100 products, and 2,384 purchase-derived preference scores** so the web app and Vercel deployment remain fast while keeping the large raw Excel file out of Git (`data/raw/` is gitignored).
+
+To download the full UCI Online Retail dataset, run the **time-based train/test split** (earlier months vs last month) for **Precision@10 & Hit Rate@10**, and regenerate the bundled sample:
+
+```bash
+python scripts/prepare_uci_retail.py
+```
 
 Synthetic cart/wishlist examples are included and can be edited. Ratings and shopping changes are stored in SQLite under ignored `runtime/`, separately for each dataset. Sample restoration preserves saved sample changes. Existing custom imported datasets are not silently overwritten or truncated to 20 customers. Import a ratings CSV and optional product names/categories from **Dataset & analysis**. Names or categories are needed for shopping similarity; ratings-only imports still support the other two methods.
 
@@ -46,6 +52,14 @@ To reproduce the bundled data and embedded fallback after intentional changes:
 ```bash
 python scripts/generate_sample.py
 ```
+
+To run the offline Precision@10 and Hit Rate@10 evaluation:
+
+```bash
+python scripts/evaluate.py
+```
+
+Copy `.env.example` to `.env` if you want to customize local environment variables (no external API keys are required).
 
 ## Validate
 
@@ -61,10 +75,13 @@ Tests use isolated temporary datasets and cover distinct history lengths, model 
 
 - `backend/models/activity.py`: product features, weighted shopping signals, cosine scores, explanation sources.
 - `backend/models/popularity.py`: Bayesian weighted popularity ranking.
+- `backend/models/item_collaborative.py`: item-to-item collaborative filtering.
 - `backend/models/collaborative.py`: user-based collaborative filtering.
-- `backend/models/engine.py`: candidate filtering and model selection.
+- `backend/models/evaluation.py`: offline Precision@10 and Hit Rate@10 evaluation.
+- `backend/models/engine.py`: candidate filtering, popular list caching, and model selection.
 - `backend/store.py`: dataset-scoped SQLite state.
 - `backend/app.py`: API and website routes.
+- [Low-Level Design (LLD)](docs/LLD.md): architecture, sequence diagram, schemas, validation rules, unit tests, and references.
 - [Model design and research](docs/recommendation-design.md): formulas, choices, references, and limitations.
 
 Create a feature branch before source changes; do not commit directly to `main`.

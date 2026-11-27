@@ -1,0 +1,24 @@
+{
+  "dataset": "UCI Online Retail",
+  "total_raw_rows": 397884,
+  "train_rows": 331431,
+  "test_rows": 66453,
+  "cutoff_date": "2011-11-09",
+  "evaluated_users": 1396,
+  "k": 10,
+  "models": [
+    {
+      "method": "popularity",
+      "label": "Bestseller baseline (Popularity)",
+      "precision_at_k": 0.0282,
+      "hit_rate_at_k": 0.2099
+    },
+    {
+      "method": "item_collaborative",
+      "label": "Item-to-item collaborative filtering",
+      "precision_at_k": 0.0492,
+      "hit_rate_at_k": 0.2973
+    }
+  ],
+  "original_raw_rows": 541909
+}

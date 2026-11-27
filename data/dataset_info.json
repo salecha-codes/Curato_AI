@@ -1,12 +1,10 @@
 {
-  "name": "Electronics discovery sample",
-  "source": "Bundled synthetic teaching dataset (seed 42). Not Amazon customer data.",
-  "synthetic": true,
-  "generation_seed": 42,
-  "customers": 20,
-  "rating_count_range": [
-    10,
-    29
-  ],
-  "sample_activity": "Synthetic cart and wishlist examples; editable in the app."
+  "name": "UCI Online Retail (curated sample)",
+  "source": "UCI Machine Learning Repository \u2014 Online Retail (~541,909 raw transactions; top 40 customers & 100 products bundled).",
+  "synthetic": false,
+  "total_raw_transactions": 541909,
+  "customers": 40,
+  "products": 100,
+  "ratings": 2384,
+  "sample_activity": "Sample cart and wishlist entries derived from customer baskets; editable in the app."
 }

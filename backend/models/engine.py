@@ -22,6 +22,7 @@ class RecommendationEngine:
                                  ([self.user_index[u] for u in ratings.user_id], [self.item_index[p] for p in ratings.product_id])),
                                  shape=(len(self.users),len(self.items)))
         self.popularity, self.averages, self.counts, self.global_mean = popularity.fit(self.matrix)
+        self.popular_order = sorted(range(len(self.items)), key=lambda i: (-self.popularity[i], self.items[i]))
         counts = np.diff(self.matrix.indptr)
         self.means = np.divide(np.asarray(self.matrix.sum(axis=1)).ravel(), counts,
                                out=np.full(len(self.users), self.global_mean), where=counts > 0)
@@ -52,9 +53,13 @@ class RecommendationEngine:
         seen = set(self.matrix.getrow(index).indices) if index is not None else set()
         seen.update(self.item_index[p] for p in signals if p in self.item_index)
         matching = method == 'activity' and fallback is None
-        eligible = [i for i in range(len(self.items)) if i not in seen and self.counts[i] >= min_ratings
-                    and (not matching or scores[i] > 1e-12)]
-        ordered = sorted(eligible, key=lambda i: (-scores[i], self.items[i]))[:n]
+        using_popular_cache = (method == 'popularity' or fallback == 'popularity')
+        if using_popular_cache:
+            ordered = [i for i in self.popular_order if i not in seen and self.counts[i] >= min_ratings][:n]
+        else:
+            eligible = [i for i in range(len(self.items)) if i not in seen and self.counts[i] >= min_ratings
+                        and (not matching or scores[i] > 1e-12)]
+            ordered = sorted(eligible, key=lambda i: (-scores[i], self.items[i]))[:n]
         rows = []
         for i in ordered:
             row = {'product_id':self.items[i], 'score':round(float(scores[i]),4),

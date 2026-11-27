@@ -1,5 +1,6 @@
 """Dataset state and SQLite rating overrides. Fitting is atomic before activation."""
 from pathlib import Path
+from contextlib import closing
 from io import BytesIO, StringIO
 import os
 import sqlite3
@@ -21,7 +22,7 @@ class Store:
         self.runtime = Path('/tmp/curato-ai') if os.environ.get('VERCEL') else self.root/'runtime'
         self.runtime.mkdir(parents=True, exist_ok=True)
         self.db = self.runtime/'ratings.sqlite3'
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db, db:
             db.execute('CREATE TABLE IF NOT EXISTS ratings (dataset_id TEXT, user_id TEXT, product_id TEXT, rating REAL, PRIMARY KEY(dataset_id,user_id,product_id))')
             db.execute('CREATE TABLE IF NOT EXISTS activity (dataset_id TEXT, user_id TEXT, product_id TEXT, kind TEXT, active INTEGER, PRIMARY KEY(dataset_id,user_id,product_id,kind))')
         _, sample_report = read_ratings(BytesIO(DEFAULT_RATINGS_CSV.encode()))
@@ -44,7 +45,7 @@ class Store:
             report = info['cleaning_report']
             
         try:
-            with sqlite3.connect(self.db) as db:
+            with closing(sqlite3.connect(self.db)) as db:
                 updates = pd.read_sql_query('SELECT user_id,product_id,rating FROM ratings WHERE dataset_id=?', db, params=(self.dataset_id,))
         except Exception:
             updates = pd.DataFrame()
@@ -99,7 +100,7 @@ class Store:
         else: rows = pd.concat([rows,pd.DataFrame([{'user_id':uid,'product_id':pid,'rating':rating}])],ignore_index=True)
         # Train first, then persist and swap; a failed training cannot corrupt the active model.
         engine = RecommendationEngine(rows, self.catalog)
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db, db:
             db.execute('INSERT OR REPLACE INTO ratings VALUES (?,?,?,?)',(self.dataset_id,uid,pid,rating))
         self.ratings,self.engine=rows,engine
         self.version=hashlib.sha256(rows.to_csv(index=False).encode()).hexdigest()[:12]
@@ -113,7 +114,7 @@ class Store:
         if self.dataset_id == self.sample_id:
             for row in csv.DictReader(StringIO(DEFAULT_ACTIVITY_CSV)):
                 self.activity[(row['user_id'], row['product_id'], row['kind'])] = True
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db:
             for uid, pid, kind, active in db.execute('SELECT user_id,product_id,kind,active FROM activity WHERE dataset_id=?', (self.dataset_id,)):
                 self.activity[(uid, pid, kind)] = bool(active)
 
@@ -129,7 +130,7 @@ class Store:
         return result
 
     def set_activity(self, uid, pid, kind, active):
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db, db:
             db.execute('INSERT OR REPLACE INTO activity VALUES (?,?,?,?,?)', (self.dataset_id, uid, pid, kind, int(active)))
         self.activity[(uid, pid, kind)] = active
 

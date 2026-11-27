@@ -1,61 +1,101 @@
 product_id,name,category
-P001,Studio Headphones,Audio
-P002,Pocket Speaker,Audio
-P003,Air Earbuds,Audio
-P004,Reference Headphones,Audio
-P005,Desk Speaker,Audio
-P006,Sport Earbuds,Audio
-P007,Travel Headphones,Audio
-P008,Home Speaker,Audio
-P009,Open Earbuds,Audio
-P010,Wireless Headset,Audio
-P011,Mechanical Keyboard,Computing
-P012,Arc Mouse,Computing
-P013,27-inch Monitor,Computing
-P014,Compact Keyboard,Computing
-P015,Precision Mouse,Computing
-P016,Portable Display,Computing
-P017,Studio Keyboard,Computing
-P018,Silent Mouse,Computing
-P019,Ultrawide Monitor,Computing
-P020,Wireless Keyboard,Computing
-P021,Mirrorless Camera,Photography
-P022,Travel Camera,Photography
-P023,Studio Camera,Photography
-P024,Everyday Camera,Photography
-P025,Action Camera,Photography
-P026,Pocket Camera,Photography
-P027,Creator Camera,Photography
-P028,Retro Camera,Photography
-P029,Adventure Camera,Photography
-P030,Pro Camera,Photography
-P031,Active Watch,Wearables
-P032,Classic Watch,Wearables
-P033,Fitness Watch,Wearables
-P034,Everyday Watch,Wearables
-P035,Trail Watch,Wearables
-P036,Minimal Watch,Wearables
-P037,Running Watch,Wearables
-P038,Steel Watch,Wearables
-P039,Sport Watch,Wearables
-P040,Analog Watch,Wearables
-P041,Wireless Controller,Gaming
-P042,Pro Controller,Gaming
-P043,Compact Gamepad,Gaming
-P044,Arcade Controller,Gaming
-P045,Console Gamepad,Gaming
-P046,Travel Controller,Gaming
-P047,Precision Gamepad,Gaming
-P048,Studio Controller,Gaming
-P049,Classic Gamepad,Gaming
-P050,Elite Controller,Gaming
-P051,Work Backpack,Accessories
-P052,Weekend Backpack,Accessories
-P053,Travel Backpack,Accessories
-P054,Daily Backpack,Accessories
-P055,Compact Backpack,Accessories
-P056,Creator Backpack,Accessories
-P057,Urban Backpack,Accessories
-P058,Studio Backpack,Accessories
-P059,Trail Backpack,Accessories
-P060,Everyday Backpack,Accessories
+20675,Blue Polkadot Bowl,Kitchen & Dining
+20676,Red Retrospot Bowl,Kitchen & Dining
+20685,Doormat Red Retrospot,Home & Decor
+20725,Lunch Bag Red Retrospot,Bags & Pouches
+20726,Lunch Bag Woodland,Bags & Pouches
+20727,Lunch Bag  Black Skull.,Bags & Pouches
+20728,Lunch Bag Cars Blue,Bags & Pouches
+20754,Retrospot Red Washing Up Gloves,Home & Decor
+20973,12 Pencil Small Tube Woodland,Stationery & Gifts
+21080,Set/20 Red Retrospot Paper Napkins,Home & Decor
+21121,Set/10 Red Polkadot Party Candles,Lighting & Candles
+21122,Set/10 Pink Polkadot Party Candles,Lighting & Candles
+21155,Red Retrospot Peg Bag,Bags & Pouches
+21165,Beware Of The Cat Metal Sign,Home & Decor
+21175,Gin + Tonic Diet Metal Sign,Home & Decor
+21179,No Junk Mail Metal Sign,Home & Decor
+21212,Pack Of 72 Retrospot Cake Cases,Kitchen & Dining
+21213,Pack Of 72 Skull Cake Cases,Kitchen & Dining
+21481,Fawn Blue Hot Water Bottle,Kitchen & Dining
+21484,Chick Grey Hot Water Bottle,Kitchen & Dining
+21485,Retrospot Heart Hot Water Bottle,Kitchen & Dining
+21733,Red Hanging Heart T-Light Holder,Lighting & Candles
+21755,Love Building Block Word,Home & Decor
+21770,Open Closed Metal Sign,Stationery & Gifts
+21929,Jumbo Bag Pink Vintage Paisley,Bags & Pouches
+21931,Jumbo Storage Bag Suki,Bags & Pouches
+21975,Pack Of 60 Dinosaur Cake Cases,Kitchen & Dining
+21976,Pack Of 60 Mushroom Cake Cases,Kitchen & Dining
+21977,Pack Of 60 Pink Paisley Cake Cases,Kitchen & Dining
+22077,6 Ribbons Rustic Charm,Home & Decor
+22086,Paper Chain Kit 50'S Christmas,Seasonal & Festive
+22090,Paper Bunting Retrospot,Home & Decor
+22111,Scottie Dog Hot Water Bottle,Kitchen & Dining
+22113,Grey Heart Hot Water Bottle,Kitchen & Dining
+22139,Retrospot Tea Set Ceramic 11 Pc,Home & Decor
+22147,Feltcraft Butterfly Hearts,Home & Decor
+22178,Victorian Glass Hanging T-Light,Lighting & Candles
+22197,Small Popcorn Holder,Home & Decor
+22219,Lovebird Hanging Decoration White,Home & Decor
+22382,Lunch Bag Spaceboy Design,Bags & Pouches
+22383,Lunch Bag Suki  Design,Bags & Pouches
+22384,Lunch Bag Pink Polkadot,Bags & Pouches
+22385,Jumbo Bag Spaceboy Design,Bags & Pouches
+22386,Jumbo Bag Pink Polkadot,Bags & Pouches
+22411,Jumbo Shopper Vintage Red Paisley,Home & Decor
+22417,Pack Of 60 Spaceboy Cake Cases,Kitchen & Dining
+22423,Regency Cakestand 3 Tier,Kitchen & Dining
+22469,Heart Of Wicker Small,Home & Decor
+22470,Heart Of Wicker Large,Home & Decor
+22577,Wooden Heart Christmas Scandinavian,Seasonal & Festive
+22621,Traditional Knitting Nancy,Home & Decor
+22629,Spaceboy Lunch Box,Kitchen & Dining
+22630,Dolly Girl Lunch Box,Kitchen & Dining
+22659,Lunch Box I Love London,Kitchen & Dining
+22662,Lunch Bag Dolly Girl Design,Bags & Pouches
+22666,Recipe Box Pantry Yellow Design,Home & Decor
+22697,Green Regency Teacup And Saucer,Kitchen & Dining
+22698,Pink Regency Teacup And Saucer,Kitchen & Dining
+22699,Roses Regency Teacup And Saucer,Kitchen & Dining
+22720,Set Of 3 Cake Tins Pantry Design,Kitchen & Dining
+22754,Small Red Babushka Notebook,Stationery & Gifts
+22804,Candleholder Pink Hanging Heart,Lighting & Candles
+22834,Hand Warmer Babushka Design,Home & Decor
+22907,Pack Of 20 Napkins Pantry Design,Home & Decor
+22909,Set Of 20 Vintage Christmas Napkins,Seasonal & Festive
+22910,Paper Chain Kit Vintage Christmas,Seasonal & Festive
+22952,60 Cake Cases Vintage Christmas,Kitchen & Dining
+22966,Gingerbread Man Cookie Cutter,Home & Decor
+22993,Set Of 4 Pantry Jelly Moulds,Home & Decor
+22998,Travel Card Wallet Keep Calm,Stationery & Gifts
+23146,Triple Hook Antique Ivory Rose,Home & Decor
+23201,Jumbo Bag Alphabet,Bags & Pouches
+23206,Lunch Bag Apple Design,Bags & Pouches
+23207,Lunch Bag Alphabet Design,Bags & Pouches
+23208,Lunch Bag Vintage Leaf Design,Bags & Pouches
+23209,Lunch Bag Doiley Pattern,Bags & Pouches
+23293,Set Of 12 Fairy Cake Baking Cases,Kitchen & Dining
+23298,Spotty Bunting,Home & Decor
+23300,Gardeners Kneeling Pad Cup Of Tea,Kitchen & Dining
+23301,Gardeners Kneeling Pad Keep Calm,Home & Decor
+23307,Set Of 60 Pantry Design Cake Cases,Kitchen & Dining
+23308,Set Of 60 Vintage Leaf Cake Cases,Kitchen & Dining
+23355,Hot Water Bottle Keep Calm,Kitchen & Dining
+23356,Love Hot Water Bottle,Kitchen & Dining
+47566,Party Bunting,Home & Decor
+79321,Chilli Lights,Lighting & Candles
+82482,Wooden Picture Frame White Finish,Home & Decor
+82494L,Wooden Frame Antique White,Home & Decor
+82580,Bathroom Metal Sign,Home & Decor
+84375,Set Of 20 Kids Cookie Cutters,Home & Decor
+84378,Set Of 3 Heart Cookie Cutters,Home & Decor
+84596B,Small Dolly Mix Design Orange Bowl,Kitchen & Dining
+84596F,Small Marshmallows Pink Bowl,Kitchen & Dining
+84836,Zinc Metal Heart Decoration,Home & Decor
+84991,60 Teatime Fairy Cake Cases,Kitchen & Dining
+84992,72 Sweetheart Fairy Cake Cases,Kitchen & Dining
+85099B,Jumbo Bag Red Retrospot,Bags & Pouches
+85099C,Jumbo  Bag Baroque Black White,Bags & Pouches
+85099F,Jumbo Bag Strawberry,Bags & Pouches
+85123A,White Hanging Heart T-Light Holder,Lighting & Candles
